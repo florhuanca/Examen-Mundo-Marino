@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nombre": "Tortuga Carey",
+    "imagen": "/images/tortuga-carey.webp",
+    "info": "Habita en arrecifes de coral y está en peligro crítico."
+  },
+  {
+    "id": 2,
+    "nombre": "Medusa Luna",
+    "imagen": "/images/medusa-luna.jpg",
+    "info": "Se compone de un 95% de agua y brilla suavemente."
+  },
+  {
+    "id": 3,
+    "nombre": "Tiburón Ballena",
+    "imagen": "/images/tiburon-ballena.jpg",
+    "info": "Es el pez más grande del mundo y muy pacífico."
+  },
+  {
+    "id": 4,
+    "nombre": "Caballito de Mar",
+    "imagen": "/images/caballito-de-mar.jpg",
+    "info": "Es el único animal donde el macho gesta a las crías."
+  },
+  {
+    "id": 5,
+    "nombre": "Pulpo Común",
+    "imagen": "/images/pulpo-comun.webp",
+    "info": "Tiene tres corazones y puede cambiar de color en milisegundos."
+  },
+  {
+    "id": 6,
+    "nombre": "Mantarraya",
+    "imagen": "/images/mantarraya.jpg",
+    "info": "Puede alcanzar 7 metros de envergadura y es completamente inofensiva."
+  }
+]
