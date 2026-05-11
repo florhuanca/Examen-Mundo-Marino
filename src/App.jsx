@@ -18,12 +18,12 @@ function App() {
   const [carouselIndex, setCarouselIndex] = useState(0);
 
   useEffect(() => {
-    fetch('/animales.json')
+    fetch('https://backend-mundo-marino.onrender.com/api/animales')
       .then(response => {
-        if (!response.ok) throw new Error('No se pudo cargar el archivo animales.json');
+        if (!response.ok) throw new Error('No se pudo conectar con el servidor');
         return response.json();
       })
-      .then(data => setAnimales(data))
+      .then(data => setAnimales(data.data))
       .catch(err => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
@@ -35,14 +35,28 @@ function App() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!email.includes('@') || !email.includes('.')) {
       alert('Por favor ingresá un email válido.');
       return;
     }
-    setEmailEnviado(true);
-    setEmail('');
-    setTimeout(() => setEmailEnviado(false), 4000);
+    try {
+      const response = await fetch('https://backend-mundo-marino.onrender.com/api/suscriptores', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await response.json();
+      if (data.success) {
+        setEmailEnviado(true);
+        setEmail('');
+        setTimeout(() => setEmailEnviado(false), 4000);
+      } else {
+        alert(data.mensaje);
+      }
+    } catch (error) {
+      alert('Error al conectar con el servidor');
+    }
   };
 
   const scrollToSection = (id) => {
